@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane prefHeight="700" prefWidth="1120" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.silkybloom.HelloController">
+    <top>
+        <VBox spacing="4">
+            <padding>
+                <Insets bottom="14" left="20" right="20" top="18" />
+            </padding>
+            <Label text="Silk &amp; Bloom" textFill="#946578">
+                <font>
+                    <Font name="Georgia" size="30" />
+                </font>
+            </Label>
+            <Label text="Confección de prendas a medida" textFill="#65545b" />
+            <Separator />
+        </VBox>
+    </top>
+    <center>
+        <HBox spacing="20">
+            <padding>
+                <Insets bottom="12" left="20" right="20" top="4" />
+            </padding>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="390" prefWidth="420">
+                <content>
+                    <VBox spacing="12">
+                        <padding>
+                            <Insets bottom="12" left="12" right="12" top="10" />
+                        </padding>
+                        <Label text="Datos del cliente" textFill="#513843">
+                            <font>
+                                <Font name="Georgia Bold" size="17.0" />
+                            </font>
+                        </Label>
+                        <GridPane hgap="12" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="105" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Nombre:" GridPane.rowIndex="0">
+                           <font>
+                              <Font name="Georgia" size="12.0" />
+                           </font></Label>
+                                <TextField maxWidth="Infinity" promptText="Nombre completo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Busto (cm):" GridPane.rowIndex="1">
+                           <font>
+                              <Font name="Georgia" size="12.0" />
+                           </font></Label>
+                                <TextField maxWidth="Infinity" promptText="Ej. 88" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Cintura (cm):" GridPane.rowIndex="2">
+                           <font>
+                              <Font name="Georgia" size="12.0" />
+                           </font></Label>
+                                <TextField maxWidth="Infinity" promptText="Ej. 68" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="Caderas (cm):" GridPane.rowIndex="3">
+                           <font>
+                              <Font name="Georgia" size="12.0" />
+                           </font></Label>
+                                <TextField maxWidth="Infinity" promptText="Ej. 94" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            </children>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                        <Separator />
+                        <Label text="Personalización" textFill="#513843">
+                            <font>
+                                <Font name="Georgia Bold" size="17.0" />
+                            </font>
+                        </Label>
+                        <GridPane hgap="12" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="105" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Prenda:" GridPane.rowIndex="0">
+                           <font>
+                              <Font name="Georgia" size="12.0" />
+                           </font></Label>
+                                <ComboBox fx:id="cbPrenda" maxWidth="Infinity" opacity="0.3" promptText="Seleccionar prenda" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Estilo:" GridPane.rowIndex="1">
+                           <font>
+                              <Font name="Georgia" size="12.0" />
+                           </font></Label>
+                                <ComboBox maxWidth="Infinity" opacity="0.3" promptText="Seleccionar estilo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Tipo de tela:" GridPane.rowIndex="2">
+                           <font>
+                              <Font name="Georgia" size="12.0" />
+                           </font></Label>
+                                <ComboBox maxWidth="Infinity" opacity="0.3" promptText="Seleccionar tela" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="Color:" GridPane.rowIndex="3">
+                           <font>
+                              <Font name="Georgia" size="12.0" />
+                           </font></Label>
+                        <ColorPicker fx:id="cpColor" prefHeight="25.0" prefWidth="286.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            </children>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                        <TitledPane fx:id="paneBlusa" animated="false" collapsible="false" disable="true" expanded="false" text="Blusa">
+                            <content>
+                                <VBox spacing="8">
+                                    <padding>
+                                        <Insets bottom="10" left="12" right="12" top="10" />
+                                    </padding>
+                                    <GridPane hgap="12" vgap="8">
+                                        <columnConstraints>
+                                            <ColumnConstraints minWidth="105" />
+                                            <ColumnConstraints hgrow="ALWAYS" />
+                                        </columnConstraints>
+                                        <children>
+                                            <Label text="Tipo de manga:" GridPane.rowIndex="0" />
+                                            <ComboBox fx:id="cbMangaBlusa" maxWidth="Infinity" promptText="Seleccionar" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        </children>
+                              <rowConstraints>
+                                 <RowConstraints />
+                              </rowConstraints>
+                                    </GridPane>
+                                    <CheckBox fx:id="chkCuelloBlusa" text="Con cuello" />
+                                    <CheckBox fx:id="chkAccesoriosBlusa" text="Accesorios" />
+                                </VBox>
+                            </content>
+                        </TitledPane>
+                        <TitledPane fx:id="paneFalda" animated="false" collapsible="false" disable="true" expanded="false" text="Falda">
+                            <content>
+                                <VBox spacing="8">
+                                    <padding>
+                                        <Insets bottom="10" left="12" right="12" top="10" />
+                                    </padding>
+                                    <GridPane hgap="12" vgap="8">
+                                        <columnConstraints>
+                                            <ColumnConstraints minWidth="105" />
+                                            <ColumnConstraints hgrow="ALWAYS" />
+                                        </columnConstraints>
+                                        <children>
+                                            <Label text="Corte:" />
+                                            <ComboBox fx:id="cbCorteFalda" maxWidth="Infinity" promptText="Seleccionar" GridPane.columnIndex="1" />
+                                        </children>
+                              <rowConstraints>
+                                 <RowConstraints />
+                              </rowConstraints>
+                                    </GridPane>
+                                    <CheckBox fx:id="chkLargoFalda" text="Bajo la rodilla" />
+                                    <CheckBox fx:id="chkAccesoriosFalda" text="Accesorios" />
+                                </VBox>
+                            </content>
+                        </TitledPane>
+                        <TitledPane fx:id="paneVestido" animated="false" collapsible="false" disable="true" expanded="false" text="Vestido">
+                            <content>
+                                <VBox spacing="8">
+                                    <padding>
+                                        <Insets bottom="10" left="12" right="12" top="10" />
+                                    </padding>
+                                    <GridPane hgap="12" vgap="8">
+                                        <columnConstraints>
+                                            <ColumnConstraints minWidth="105" />
+                                            <ColumnConstraints hgrow="ALWAYS" />
+                                        </columnConstraints>
+                                        <children>
+                                            <Label text="Tipo de manga:" />
+                                            <ComboBox fx:id="cbMangaVestido" maxWidth="Infinity" promptText="Seleccionar" GridPane.columnIndex="1" />
+                                        </children>
+                              <rowConstraints>
+                                 <RowConstraints />
+                              </rowConstraints>
+                                    </GridPane>
+                                    <CheckBox fx:id="chkCuelloVestido" text="Cuello" />
+                                    <CheckBox fx:id="chkLargoVestido" text="Bajo la rodilla" />
+                                    <CheckBox fx:id="chkAccesoriosVestido" text="Accesorios" />
+                                </VBox>
+                            </content>
+                        </TitledPane>
+                        <Button maxWidth="Infinity" text="Registrar" />
+                    </VBox>
+                </content>
+            </ScrollPane>
+            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="Pedidos de confección" textFill="#513843">
+                    <font>
+                        <Font name="System Bold" size="17" />
+                    </font>
+                </Label>
+                <TableView VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn prefWidth="100" text="Código" />
+                        <TableColumn prefWidth="155" text="Cliente" />
+                        <TableColumn prefWidth="95" text="Prenda" />
+                        <TableColumn prefWidth="125" text="Cantidad de tela" />
+                        <TableColumn prefWidth="100" text="Precio" />
+                    </columns>
+                    <placeholder>
+                        <Label text="No hay pedidos registrados" />
+                    </placeholder>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Button text="Eliminar" />
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+    <bottom>
+        <VBox spacing="8">
+            <padding>
+                <Insets bottom="14" left="20" right="20" top="4" />
+            </padding>
+            <Separator />
+            <Label text="Complete los datos para registrar una prenda." textFill="#65545b" />
+        </VBox>
+    </bottom>
+</BorderPane>
