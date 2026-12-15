@@ -1,0 +1,91 @@
+/* Silk & Bloom — estilos compartidos por ambas vistas */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-text-fill: #473b40;
+    -fx-accent: #a06980;
+    -fx-focus-color: #a06980;
+    -fx-faint-focus-color: #a0698020;
+}
+.app { -fx-background-color: #faf6f3; }
+.label { -fx-text-fill: #473b40; }
+.brand {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 34px;
+    -fx-font-style: italic;
+    -fx-text-fill: #87566c;
+}
+.subtitle { -fx-text-fill: #76666e; -fx-font-size: 13px; }
+.heading { -fx-font-family: "Georgia"; -fx-font-size: 21px; -fx-text-fill: #55404b; }
+.subheading { -fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #87566c; }
+.field-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #68535e; }
+.separator .line { -fx-border-color: #e7d9dd transparent transparent transparent; }
+.text-field, .combo-box, .color-picker {
+    -fx-background-color: #fffdfc;
+    -fx-background-radius: 7;
+    -fx-border-color: #dfcfd5;
+    -fx-border-radius: 7;
+    -fx-pref-height: 36;
+    -fx-text-fill: #473b40;
+}
+.text-field:focused, .combo-box:focused, .color-picker:focused { -fx-border-color: #a06980; }
+.text-field:readonly { -fx-background-color: #f4efed; }
+.button {
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 10 19;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.primary { -fx-background-color: #925e75; -fx-text-fill: white; }
+.primary:hover { -fx-background-color: #79475e; }
+.secondary { -fx-background-color: #fffdfc; -fx-border-color: #d8c2cb; -fx-text-fill: #795367; }
+.secondary:hover { -fx-background-color: #f2e4e9; }
+.danger { -fx-background-color: #f6e8e8; -fx-text-fill: #a15158; }
+.danger:hover { -fx-background-color: #f0dada; }
+.button:disabled { -fx-opacity: 0.50; -fx-cursor: default; }
+.table-view {
+    -fx-background-color: #fffdfc;
+    -fx-border-color: #e1d4d9;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 1;
+    -fx-table-cell-border-color: transparent;
+}
+.table-view .column-header-background {
+    -fx-background-color: #efe2e8;
+    -fx-background-radius: 8 8 0 0;
+}
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; -fx-size: 43; }
+.table-view .column-header .label { -fx-font-weight: bold; -fx-text-fill: #6e4d5e; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 10; }
+.table-row-cell { -fx-cell-size: 40; -fx-background-color: #fffdfc; }
+.table-row-cell:odd { -fx-background-color: #fcf8f8; }
+.table-row-cell:selected { -fx-background-color: #e8cfda; }
+.table-cell { -fx-padding: 9 10; -fx-text-fill: #473b40; }
+.empty { -fx-text-fill: #8c7882; }
+.form-header { -fx-padding: 19 28 16 28; -fx-border-color: transparent transparent #e7d9dd transparent; }
+.form-scroll, .form-scroll > .viewport { -fx-background-color: #faf6f3; }
+.form-scroll { -fx-padding: 0; }
+.form-card {
+    -fx-background-color: #fffdfc;
+    -fx-border-color: #e6d9de;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 20;
+}
+.titled-pane > .title {
+    -fx-background-color: #f2e6eb;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12;
+}
+.titled-pane { -fx-text-fill: #704d5f; -fx-font-weight: bold; }
+.titled-pane > .content { -fx-background-color: #fffdfc; -fx-border-color: #eadce2; -fx-border-radius: 0 0 6 6; }
+.titled-pane:disabled { -fx-opacity: 0.55; }
+.pane-content { -fx-padding: 10 12; -fx-font-weight: normal; }
+.check-box { -fx-text-fill: #473b40; }
+.check-box .box { -fx-background-color: #fffdfc; -fx-border-color: #ccb6c0; -fx-border-radius: 3; -fx-background-radius: 3; }
+.check-box:selected .box { -fx-background-color: #a06980; -fx-border-color: #a06980; }
+.check-box:selected .mark { -fx-background-color: white; }
+.state { -fx-background-color: #f1e5ea; -fx-background-radius: 6; -fx-padding: 9 13; -fx-text-fill: #795367; }
+.form-footer { -fx-background-color: #fffdfc; -fx-border-color: #e7d9dd transparent transparent transparent; -fx-padding: 14 28; }
+.price { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #87566c; }

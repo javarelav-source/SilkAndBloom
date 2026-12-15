@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.silkybloom.PedidoController" stylesheets="@estilos.css"
+            prefWidth="980" prefHeight="740" styleClass="app">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="form-header">
+            <VBox spacing="3">
+                <Label text="Silk &amp; Bloom" styleClass="brand"/>
+                <Label text="Nuevo pedido" fx:id="lblTitulo" styleClass="subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="4">
+                <Label text="Código del pedido" styleClass="field-label"/>
+                <TextField fx:id="txtCodigo" editable="false" promptText="Se asignará al guardar" prefWidth="190"/>
+            </VBox>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
+            <content>
+                <HBox spacing="20" alignment="TOP_CENTER">
+                    <padding><Insets top="18" right="28" bottom="20" left="28"/></padding>
+                    <VBox spacing="16" HBox.hgrow="ALWAYS" prefWidth="400" styleClass="form-card">
+                        <Label text="Datos del cliente" styleClass="heading"/>
+                        <CheckBox fx:id="chkNuevoCliente" text="Registrar nuevo cliente" selected="true" onAction="#cambiarCliente"/>
+                        <VBox spacing="5">
+                            <Label text="Cliente existente" styleClass="field-label"/>
+                            <ComboBox fx:id="cmbCliente" promptText="Seleccionar cliente" disable="true" maxWidth="Infinity"/>
+                        </VBox>
+                        <Separator/>
+                        <VBox fx:id="datosCliente" spacing="11">
+                            <VBox spacing="5">
+                                <Label text="Nombre completo" styleClass="field-label"/>
+                                <TextField fx:id="txtNombre" promptText="Nombre y apellido"/>
+                            </VBox>
+                            <VBox spacing="5">
+                                <Label text="RUT" styleClass="field-label"/>
+                                <TextField fx:id="txtRut" promptText="Ej. 12.345.678-5"/>
+                            </VBox>
+                            <VBox spacing="5">
+                                <Label text="Teléfono" styleClass="field-label"/>
+                                <TextField fx:id="txtTelefono" promptText="9 dígitos"/>
+                            </VBox>
+                            <Label text="Medidas (cm)" styleClass="subheading"/>
+                            <GridPane hgap="12" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="90"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+                                <Label text="Busto" GridPane.rowIndex="0"/>
+                                <TextField fx:id="txtBusto" promptText="cm" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label text="Cintura" GridPane.rowIndex="1"/>
+                                <TextField fx:id="txtCintura" promptText="cm" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <Label text="Cadera" GridPane.rowIndex="2"/>
+                                <TextField fx:id="txtCadera" promptText="cm" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+                    <VBox spacing="12" HBox.hgrow="ALWAYS" prefWidth="460" styleClass="form-card">
+                        <Label text="Personalización" styleClass="heading"/>
+                        <GridPane hgap="12" vgap="9">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <Label text="Prenda" styleClass="field-label"/>
+                            <Label text="Estilo" styleClass="field-label" GridPane.columnIndex="1"/>
+                            <ComboBox fx:id="cmbPrenda" promptText="Seleccionar prenda" maxWidth="Infinity" onAction="#cambiarPrenda" GridPane.rowIndex="1"/>
+                            <ComboBox fx:id="cmbEstilo" promptText="Seleccionar estilo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <Label text="Tipo de tela" styleClass="field-label" GridPane.rowIndex="2"/>
+                            <Label text="Color" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            <ComboBox fx:id="cmbTela" promptText="Seleccionar tela" maxWidth="Infinity" GridPane.rowIndex="3"/>
+                            <ColorPicker fx:id="colorPrenda" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        </GridPane>
+                        <Label text="Características de la prenda" styleClass="subheading"/>
+                        <TitledPane fx:id="paneBlusa" text="Blusa" expanded="false" disable="true" animated="false">
+                            <VBox spacing="9" styleClass="pane-content">
+                                <Label text="Tipo de manga" styleClass="field-label"/>
+                                <ComboBox fx:id="cmbMangaBlusa" promptText="Seleccionar manga" maxWidth="Infinity"/>
+                                <HBox spacing="16">
+                                    <CheckBox fx:id="chkCuelloBlusa" text="Cuello"/>
+                                    <CheckBox fx:id="chkAccesoriosBlusa" text="Accesorios"/>
+                                </HBox>
+                            </VBox>
+                        </TitledPane>
+                        <TitledPane fx:id="paneFalda" text="Falda" expanded="false" disable="true" animated="false">
+                            <VBox spacing="9" styleClass="pane-content">
+                                <Label text="Corte" styleClass="field-label"/>
+                                <ComboBox fx:id="cmbCorteFalda" promptText="Seleccionar corte" maxWidth="Infinity"/>
+                                <HBox spacing="16">
+                                    <CheckBox fx:id="chkLargoFalda" text="Bajo la rodilla"/>
+                                    <CheckBox fx:id="chkAccesoriosFalda" text="Accesorios"/>
+                                </HBox>
+                            </VBox>
+                        </TitledPane>
+                        <TitledPane fx:id="paneVestido" text="Vestido" expanded="false" disable="true" animated="false">
+                            <VBox spacing="9" styleClass="pane-content">
+                                <Label text="Tipo de manga" styleClass="field-label"/>
+                                <ComboBox fx:id="cmbMangaVestido" promptText="Seleccionar manga" maxWidth="Infinity"/>
+                                <FlowPane hgap="15" vgap="8">
+                                    <CheckBox fx:id="chkCuelloVestido" text="Cuello"/>
+                                    <CheckBox fx:id="chkLargoVestido" text="Bajo la rodilla"/>
+                                    <CheckBox fx:id="chkAccesoriosVestido" text="Accesorios"/>
+                                </FlowPane>
+                            </VBox>
+                        </TitledPane>
+                        <GridPane hgap="12" vgap="5">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <Label text="Cantidad de tela (m)" styleClass="field-label"/>
+                            <Label text="Estado inicial" styleClass="field-label" GridPane.columnIndex="1"/>
+                            <TextField fx:id="txtCantidadTela" promptText="Ej. 2,5" GridPane.rowIndex="1"/>
+                            <Label fx:id="lblEstado" text="Solicitado" styleClass="state" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        </GridPane>
+                    </VBox>
+                </HBox>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="form-footer">
+            <VBox spacing="3">
+                <Label text="Precio estimado" styleClass="subtitle"/>
+                <Label fx:id="lblPrecio" text="—" styleClass="price"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Cancelar" onAction="#cerrar" styleClass="secondary"/>
+            <Button fx:id="btnGuardar" text="Guardar pedido" disable="true" styleClass="primary"/>
+        </HBox>
+    </bottom>
+</BorderPane>
