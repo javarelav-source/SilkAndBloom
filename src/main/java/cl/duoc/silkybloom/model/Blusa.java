@@ -40,6 +40,9 @@ public class Blusa extends Prenda {
         if ("Larga".equals(tipoManga)) {
             precio += 2000;
         }
+        if (cuello) {
+            precio += 1500;
+        }
 
         return precio;
     }

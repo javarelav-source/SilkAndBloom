@@ -56,6 +56,10 @@ public class Vestido extends Prenda {
             precio += 4000;
         }
 
+        if (cuello) {
+            precio += 1500;
+        }
+
         return precio;
     }
 

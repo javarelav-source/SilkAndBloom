@@ -37,6 +37,6 @@
         <Label fx:id="lblMensaje" styleClass="subtitle"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button fx:id="btnEditar" text="Editar pedido" disable="true" styleClass="secondary"/>
-        <Button fx:id="btnEliminar" text="Eliminar" disable="true" styleClass="danger"/>
+        <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminarPedido" styleClass="danger"/>
     </HBox>
 </VBox>

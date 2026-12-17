@@ -7,13 +7,55 @@ import javafx.scene.control.TitledPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import cl.duoc.silkybloom.model.Cliente;
+import cl.duoc.silkybloom.model.Prenda;
+import cl.duoc.silkybloom.model.Blusa;
+import cl.duoc.silkybloom.model.Falda;
+import cl.duoc.silkybloom.model.Vestido;
+
+import javafx.scene.control.TextField;
+import javafx.scene.control.ColorPicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.Alert;
+import javafx.scene.paint.Color;
+import javafx.beans.Observable;
+
+import java.util.List;
+import java.util.Locale;
+
 public class PedidoController {
     @FXML private ComboBox<String> cmbPrenda, cmbEstilo, cmbTela;
     @FXML private ComboBox<String> cmbMangaBlusa, cmbCorteFalda, cmbMangaVestido;
-    @FXML private ComboBox<String> cmbCliente;
+    @FXML private ComboBox<Cliente> cmbCliente;
     @FXML private TitledPane paneBlusa, paneFalda, paneVestido;
     @FXML private CheckBox chkNuevoCliente;
     @FXML private VBox datosCliente;
+
+    @FXML private TextField txtCodigo;
+    @FXML private TextField txtNombre;
+    @FXML private TextField txtRut;
+    @FXML private TextField txtTelefono;
+    @FXML private TextField txtBusto;
+    @FXML private TextField txtCintura;
+    @FXML private TextField txtCadera;
+    @FXML private TextField txtCantidadTela;
+
+    @FXML private ColorPicker colorPrenda;
+
+    @FXML private CheckBox chkCuelloBlusa;
+    @FXML private CheckBox chkAccesoriosBlusa;
+
+    @FXML private CheckBox chkLargoFalda;
+    @FXML private CheckBox chkAccesoriosFalda;
+
+    @FXML private CheckBox chkCuelloVestido;
+    @FXML private CheckBox chkLargoVestido;
+    @FXML private CheckBox chkAccesoriosVestido;
+
+    @FXML private Label lblPrecio;
+
+    private int idClienteDisponible;
+    private Prenda pedidoRegistrado;
 
     @FXML
     private void initialize() {
@@ -25,6 +67,32 @@ public class PedidoController {
         cmbMangaVestido.getItems().addAll("Corta", "Larga");
         cambiarPrenda();
         cambiarCliente();
+
+        escucharCambios(
+                txtNombre.textProperty(),
+                txtRut.textProperty(),
+                txtTelefono.textProperty(),
+                txtBusto.textProperty(),
+                txtCintura.textProperty(),
+                txtCadera.textProperty(),
+                txtCantidadTela.textProperty(),
+                cmbCliente.valueProperty(),
+                cmbPrenda.valueProperty(),
+                cmbEstilo.valueProperty(),
+                cmbTela.valueProperty(),
+                cmbMangaBlusa.valueProperty(),
+                cmbCorteFalda.valueProperty(),
+                cmbMangaVestido.valueProperty(),
+                colorPrenda.valueProperty(),
+                chkNuevoCliente.selectedProperty(),
+                chkCuelloBlusa.selectedProperty(),
+                chkAccesoriosBlusa.selectedProperty(),
+                chkLargoFalda.selectedProperty(),
+                chkAccesoriosFalda.selectedProperty(),
+                chkCuelloVestido.selectedProperty(),
+                chkLargoVestido.selectedProperty(),
+                chkAccesoriosVestido.selectedProperty()
+        );
     }
 
     @FXML
@@ -47,9 +115,185 @@ public class PedidoController {
         cmbCliente.setDisable(nuevo);
     }
 
+    public void prepararFormulario(List<Cliente> clientes,
+                                   int idCliente,
+                                   String codigo) {
+
+        cmbCliente.getItems().setAll(clientes);
+
+        this.idClienteDisponible = idCliente;
+
+        txtCodigo.setText(codigo);
+
+        actualizarPrecio();
+    }
+
+    public Prenda getPedidoRegistrado() {
+        return pedidoRegistrado;
+    }
+
+    @FXML
+    private void guardarPedido() {
+
+        try {
+            pedidoRegistrado = crearPrenda();
+
+            cerrar();
+
+        } catch (IllegalArgumentException e) {
+
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+
+            alerta.setTitle("Datos incorrectos");
+            alerta.setHeaderText(null);
+            alerta.setContentText(e.getMessage());
+
+            alerta.showAndWait();
+        }
+    }
+
     @FXML
     private void cerrar() {
         Stage ventana = (Stage) cmbPrenda.getScene().getWindow();
         ventana.close();
+    }
+
+    private double leerNumero(TextField campo, String nombre) {
+
+        try {
+            return Double.parseDouble(
+                    campo.getText().trim().replace(",", ".")
+            );
+
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(
+                    "Ingrese un número válido en " + nombre + ".");
+        }
+    }
+
+    private Cliente obtenerCliente() {
+
+        if (chkNuevoCliente.isSelected()) {
+
+            Cliente cliente = new Cliente(
+                    idClienteDisponible,
+                    txtRut.getText(),
+                    txtNombre.getText(),
+                    txtTelefono.getText(),
+                    leerNumero(txtBusto, "busto"),
+                    leerNumero(txtCintura, "cintura"),
+                    leerNumero(txtCadera, "cadera")
+            );
+
+            for (Cliente existente : cmbCliente.getItems()) {
+
+                if (existente.getRut().equals(cliente.getRut())) {
+                    throw new IllegalArgumentException(
+                            "El cliente ya está registrado. Selecciónelo de la lista.");
+                }
+            }
+
+            return cliente;
+
+        } else {
+
+            Cliente cliente = cmbCliente.getValue();
+
+            if (cliente == null) {
+                throw new IllegalArgumentException(
+                        "Debe seleccionar un cliente.");
+            }
+
+            return cliente;
+        }
+    }
+
+    private String obtenerColor() {
+
+        Color color = colorPrenda.getValue();
+
+        return String.format("#%02X%02X%02X",
+                (int) Math.round(color.getRed() * 255),
+                (int) Math.round(color.getGreen() * 255),
+                (int) Math.round(color.getBlue() * 255));
+    }
+
+    private Prenda crearPrenda() {
+
+        Cliente cliente = obtenerCliente();
+
+        String codigo = txtCodigo.getText();
+        String estilo = cmbEstilo.getValue();
+        String tela = cmbTela.getValue();
+        String color = obtenerColor();
+
+        double cantidadTela =
+                leerNumero(txtCantidadTela, "cantidad de tela");
+
+        String tipo = cmbPrenda.getValue();
+
+        if (tipo == null) {
+            throw new IllegalArgumentException(
+                    "Debe seleccionar una prenda.");
+        }
+
+        switch (tipo) {
+
+            case "Blusa":
+                return new Blusa(
+                        codigo, cliente, estilo, tela, color,
+                        cantidadTela,
+                        chkAccesoriosBlusa.isSelected(),
+                        cmbMangaBlusa.getValue(),
+                        chkCuelloBlusa.isSelected()
+                );
+
+            case "Falda":
+                return new Falda(
+                        codigo, cliente, estilo, tela, color,
+                        cantidadTela,
+                        chkAccesoriosFalda.isSelected(),
+                        cmbCorteFalda.getValue(),
+                        chkLargoFalda.isSelected()
+                );
+
+            case "Vestido":
+                return new Vestido(
+                        codigo, cliente, estilo, tela, color,
+                        cantidadTela,
+                        chkAccesoriosVestido.isSelected(),
+                        cmbMangaVestido.getValue(),
+                        chkCuelloVestido.isSelected(),
+                        chkLargoVestido.isSelected()
+                );
+
+            default:
+                throw new IllegalArgumentException(
+                        "Tipo de prenda no válido.");
+        }
+    }
+
+    private void actualizarPrecio() {
+
+        try {
+            Prenda prenda = crearPrenda();
+
+            lblPrecio.setText(
+                    String.format(
+                            Locale.forLanguageTag("es-CL"),
+                            "$%,d",
+                            prenda.calcularPrecio())
+            );
+
+        } catch (IllegalArgumentException e) {
+            lblPrecio.setText("—");
+        }
+    }
+
+    private void escucharCambios(Observable... campos) {
+
+        for (Observable campo : campos) {
+            campo.addListener(observable -> actualizarPrecio());
+        }
     }
 }

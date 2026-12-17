@@ -131,7 +131,7 @@
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Cancelar" onAction="#cerrar" styleClass="secondary"/>
-            <Button fx:id="btnGuardar" text="Guardar pedido" disable="true" styleClass="primary"/>
+            <Button fx:id="btnGuardar" text="Guardar pedido" onAction="#guardarPedido" styleClass="primary"/>
         </HBox>
     </bottom>
 </BorderPane>
