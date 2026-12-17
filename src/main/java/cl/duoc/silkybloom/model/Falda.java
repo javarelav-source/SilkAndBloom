@@ -5,11 +5,11 @@ public class Falda extends Prenda {
     private String corte;
     private boolean bajoRodilla;
 
-    public Falda(String codigo, String rutCliente, String estilo,
+    public Falda(String codigo, Cliente cliente, String estilo,
                  String tipoTela, String color, double cantidadTela,
                  boolean accesorios, String corte, boolean bajoRodilla) {
 
-        super(codigo, rutCliente, estilo, tipoTela, color, cantidadTela, accesorios);
+        super(codigo, cliente, estilo, tipoTela, color, cantidadTela, accesorios);
         setCorte(corte);
         setBajoRodilla(bajoRodilla);
     }

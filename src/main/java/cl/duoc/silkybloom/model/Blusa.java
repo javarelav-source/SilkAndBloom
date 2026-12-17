@@ -5,11 +5,11 @@ public class Blusa extends Prenda {
     private String tipoManga;
     private boolean cuello;
 
-    public Blusa(String codigo, String rutCliente, String estilo,
+    public Blusa(String codigo, Cliente cliente, String estilo,
                  String tipoTela, String color, double cantidadTela,
                  boolean accesorios, String tipoManga, boolean cuello) {
 
-        super(codigo, rutCliente, estilo, tipoTela, color, cantidadTela, accesorios);
+        super(codigo, cliente, estilo, tipoTela, color, cantidadTela, accesorios);
         setTipoManga(tipoManga);
         setCuello(cuello);
     }

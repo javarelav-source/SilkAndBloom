@@ -3,7 +3,7 @@ package cl.duoc.silkybloom.model;
 public abstract class Prenda implements Confeccionable {
 
     private final String codigo;
-    private String rutCliente;
+    private Cliente cliente;
     private String estilo;
     private String tipoTela;
     private String color;
@@ -11,7 +11,7 @@ public abstract class Prenda implements Confeccionable {
     private boolean accesorios;
     private String estado;
 
-    public Prenda(String codigo, String rutCliente, String estilo,
+    public Prenda(String codigo, Cliente cliente, String estilo,
                   String tipoTela, String color, double cantidadTela,
                   boolean accesorios) {
 
@@ -20,7 +20,7 @@ public abstract class Prenda implements Confeccionable {
         }
 
         this.codigo = codigo;
-        setRutCliente(rutCliente);
+        setCliente(cliente);
         setEstilo(estilo);
         setTipoTela(tipoTela);
         setColor(color);
@@ -33,17 +33,17 @@ public abstract class Prenda implements Confeccionable {
         return codigo;
     }
 
-    // No existe setCodigo(): el identificador no se puede modificar.
-
-    public String getRutCliente() {
-        return rutCliente;
+    public Cliente getCliente() {
+        return cliente;
     }
 
-    public void setRutCliente(String rutCliente) {
-        if (rutCliente == null || rutCliente.isBlank()) {
-            throw new IllegalArgumentException("Debe identificar al cliente.");
+    public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException(
+                    "Debe seleccionar o registrar un cliente.");
         }
-        this.rutCliente = rutCliente.trim();
+
+        this.cliente = cliente;
     }
 
     public String getEstilo() {
