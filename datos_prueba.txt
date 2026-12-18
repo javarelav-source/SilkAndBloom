@@ -1,0 +1,98 @@
+SILK & BLOOM - DATOS PARA LA PRESENTACIÓN
+========================================
+Datos ficticios para ingresar manualmente desde la aplicación.
+No es un script SQL.
+
+CLIENTES
+--------
+
+CLIENTE 1
+Nombre: Emilia Torres
+RUT: 99000001-1
+Teléfono: 900000001
+Busto: 92 cm
+Cintura: 68 cm
+Cadera: 98 cm
+
+CLIENTE 2
+Nombre: Valentina Flores
+RUT: 99000002-2
+Teléfono: 900000002
+Busto: 105 cm
+Cintura: 82 cm
+Cadera: 112 cm
+
+CLIENTE 3
+Nombre: Catalina Reyes
+RUT: 99000003-3
+Teléfono: 900000003
+Busto: 88 cm
+Cintura: 64 cm
+Cadera: 94 cm
+
+PEDIDOS
+-------
+
+PEDIDO 1
+Cliente: Emilia Torres
+Prenda: Blusa
+Estilo: Elegante
+Tela: Lino
+Color: Marfil (#FFFFF0)
+Manga: Larga
+Cuello: Sí
+Accesorios: No
+Cantidad de tela: 2 m
+
+PEDIDO 2
+Cliente: Valentina Flores
+Prenda: Falda
+Estilo: Romántico
+Tela: Algodón
+Color: Rosa (#D8A0AD)
+Corte: Acampanado
+Bajo la rodilla: Sí
+Accesorios: Sí
+Cantidad de tela: 2,5 m
+
+PEDIDO 3
+Cliente: Catalina Reyes
+Prenda: Vestido
+Estilo: Elegante
+Tela: Seda
+Color: Burdeo (#800020)
+Manga: Corta
+Cuello: No
+Bajo la rodilla: Sí
+Accesorios: Sí
+Cantidad de tela: 3,5 m
+
+PEDIDO 4
+Cliente existente: Emilia Torres
+Prenda: Blusa
+Estilo: Informal
+Tela: Algodón
+Color: Celeste (#ADD8E6)
+Manga: Corta
+Cuello: No
+Accesorios: Sí
+Cantidad de tela: 1,5 m
+
+PEDIDO 5
+Cliente existente: Catalina Reyes
+Prenda: Falda
+Estilo: Informal
+Tela: Lino
+Color: Beige (#D2B48C)
+Corte: Recto
+Bajo la rodilla: No
+Accesorios: No
+Cantidad de tela: 1 m
+
+RECORDATORIOS
+-------------
+- Si un cliente ya existe, seleccionarlo de la lista.
+- Los códigos de pedido se generan automáticamente.
+- Todos los pedidos comienzan en estado Solicitado.
+- Los RUT son de ejemplo y cumplen el formato de la aplicación,
+  pero no necesariamente la validación del dígito verificador.
