@@ -50,6 +50,8 @@ public class MainController {
     private TableColumn<Prenda, String> colPrecio;
 
     @FXML private Button btnEliminar;
+    @FXML private Button btnEditar;
+    @FXML private Button btnAvanzarEstado;
 
     @FXML
     private Label lblMensaje;
@@ -103,6 +105,21 @@ public class MainController {
                 tblPedidos.getSelectionModel()
                         .selectedItemProperty().isNull()
         );
+
+        btnEditar.disableProperty().bind(
+                tblPedidos.getSelectionModel()
+                        .selectedItemProperty().isNull()
+        );
+
+        tblPedidos.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((observable, anterior, seleccionado) -> {
+
+                    actualizarBotonEstado();
+
+                });
+
+        actualizarBotonEstado();
 
     }
 
@@ -223,6 +240,115 @@ public class MainController {
             pedidos.remove(pedidoSeleccionado);
 
             lblMensaje.setText("Pedido eliminado correctamente.");
+        }
+    }
+
+    @FXML
+    private void editarPedido() {
+
+        Prenda pedidoSeleccionado =
+                tblPedidos.getSelectionModel().getSelectedItem();
+
+        if (pedidoSeleccionado == null) {
+            lblMensaje.setText("Debe seleccionar un pedido.");
+            return;
+        }
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    SilkAndBloomApplication.class
+                            .getResource("pedido-view.fxml")
+            );
+
+            Stage ventana = new Stage();
+
+            ventana.initOwner(btnEditar.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setTitle("Silk & Bloom | Editar pedido");
+            ventana.setScene(new Scene(loader.load()));
+            ventana.setMinWidth(800);
+            ventana.setMinHeight(540);
+
+            PedidoController controlador = loader.getController();
+
+            controlador.prepararEdicion(
+                    clientes,
+                    siguienteIdCliente,
+                    pedidoSeleccionado
+            );
+
+            ventana.showAndWait();
+
+            Prenda pedidoEditado = controlador.getPedidoRegistrado();
+
+            if (pedidoEditado != null) {
+
+                if (!clientes.contains(pedidoEditado.getCliente())) {
+                    clientes.add(pedidoEditado.getCliente());
+                    siguienteIdCliente++;
+                }
+
+                int posicion = pedidos.indexOf(pedidoSeleccionado);
+
+                pedidos.set(posicion, pedidoEditado);
+
+                lblMensaje.setText(
+                        "Pedido actualizado correctamente.");
+            }
+
+        } catch (IOException e) {
+
+            new Alert(Alert.AlertType.ERROR,
+                    "No se pudo abrir el formulario: " + e.getMessage())
+                    .showAndWait();
+        }
+    }
+    @FXML
+    private void avanzarEstado() {
+
+        Prenda pedidoSeleccionado =
+                tblPedidos.getSelectionModel().getSelectedItem();
+
+        if (pedidoSeleccionado == null) {
+
+            lblMensaje.setText("Debe seleccionar un pedido.");
+            return;
+        }
+
+        try {
+
+            pedidoSeleccionado.avanzarEstado();
+
+            tblPedidos.refresh();
+
+            actualizarBotonEstado();
+
+            lblMensaje.setText(
+                    "Estado actualizado: "
+                            + pedidoSeleccionado.getEstado()
+            );
+
+        } catch (IllegalStateException e) {
+
+            lblMensaje.setText(e.getMessage());
+        }
+    }
+
+    private void actualizarBotonEstado() {
+
+        Prenda pedidoSeleccionado =
+                tblPedidos.getSelectionModel().getSelectedItem();
+
+        if (pedidoSeleccionado == null) {
+
+            btnAvanzarEstado.setDisable(true);
+
+        } else {
+
+            btnAvanzarEstado.setDisable(
+                    pedidoSeleccionado.getEstado().equals("Entregado")
+            );
         }
     }
 }

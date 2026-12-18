@@ -54,8 +54,13 @@ public class PedidoController {
 
     @FXML private Label lblPrecio;
 
+    @FXML private Label lblTitulo;
+    @FXML private Label lblEstado;
+
     private int idClienteDisponible;
     private Prenda pedidoRegistrado;
+    private Prenda pedidoOriginal;
+
 
     @FXML
     private void initialize() {
@@ -93,6 +98,15 @@ public class PedidoController {
                 chkLargoVestido.selectedProperty(),
                 chkAccesoriosVestido.selectedProperty()
         );
+
+        cmbCliente.valueProperty().addListener(
+                (observable, anterior, seleccionado) -> {
+
+                    if (!chkNuevoCliente.isSelected()) {
+                        mostrarCliente(seleccionado);
+                    }
+                }
+        );
     }
 
     @FXML
@@ -128,6 +142,76 @@ public class PedidoController {
         actualizarPrecio();
     }
 
+    public void prepararEdicion(List<Cliente> clientes,
+                                int idCliente,
+                                Prenda pedido) {
+
+        this.pedidoOriginal = pedido;
+
+        prepararFormulario(
+                clientes,
+                idCliente,
+                pedido.getCodigo()
+        );
+
+        lblTitulo.setText("Editar pedido");
+        lblEstado.setText(pedido.getEstado());
+
+        // Cargar los datos del cliente.
+
+        chkNuevoCliente.setSelected(false);
+
+        cmbCliente.setValue(pedido.getCliente());
+
+        mostrarCliente(pedido.getCliente());
+
+        cambiarCliente();
+
+        // Cargar los datos comunes de la prenda.
+
+        cmbPrenda.setValue(pedido.getTipo());
+        cmbEstilo.setValue(pedido.getEstilo());
+        cmbTela.setValue(pedido.getTipoTela());
+
+        colorPrenda.setValue(Color.web(pedido.getColor()));
+
+        txtCantidadTela.setText(
+                String.valueOf(pedido.getCantidadTela())
+        );
+
+        // Cargar los datos específicos de cada tipo.
+
+        if (pedido instanceof Blusa) {
+
+            Blusa blusa = (Blusa) pedido;
+
+            cmbMangaBlusa.setValue(blusa.getTipoManga());
+            chkCuelloBlusa.setSelected(blusa.isCuello());
+            chkAccesoriosBlusa.setSelected(blusa.isAccesorios());
+
+        } else if (pedido instanceof Falda) {
+
+            Falda falda = (Falda) pedido;
+
+            cmbCorteFalda.setValue(falda.getCorte());
+            chkLargoFalda.setSelected(falda.isBajoRodilla());
+            chkAccesoriosFalda.setSelected(falda.isAccesorios());
+
+        } else if (pedido instanceof Vestido) {
+
+            Vestido vestido = (Vestido) pedido;
+
+            cmbMangaVestido.setValue(vestido.getTipoManga());
+            chkCuelloVestido.setSelected(vestido.isCuello());
+            chkLargoVestido.setSelected(vestido.isBajoRodilla());
+            chkAccesoriosVestido.setSelected(vestido.isAccesorios());
+        }
+
+        cambiarPrenda();
+
+        actualizarPrecio();
+    }
+
     public Prenda getPedidoRegistrado() {
         return pedidoRegistrado;
     }
@@ -136,7 +220,18 @@ public class PedidoController {
     private void guardarPedido() {
 
         try {
-            pedidoRegistrado = crearPrenda();
+            Prenda nuevoPedido = crearPrenda();
+
+            if (pedidoOriginal != null) {
+
+                while (!nuevoPedido.getEstado()
+                        .equals(pedidoOriginal.getEstado())) {
+
+                    nuevoPedido.avanzarEstado();
+                }
+            }
+
+            pedidoRegistrado = nuevoPedido;
 
             cerrar();
 
@@ -149,6 +244,20 @@ public class PedidoController {
             alerta.setContentText(e.getMessage());
 
             alerta.showAndWait();
+        }
+    }
+
+    private void mostrarCliente(Cliente cliente) {
+
+        if (cliente != null) {
+
+            txtNombre.setText(cliente.getNombreCompleto());
+            txtRut.setText(cliente.getRut());
+            txtTelefono.setText(cliente.getTelefono());
+
+            txtBusto.setText(String.valueOf(cliente.getBusto()));
+            txtCintura.setText(String.valueOf(cliente.getCintura()));
+            txtCadera.setText(String.valueOf(cliente.getCadera()));
         }
     }
 
