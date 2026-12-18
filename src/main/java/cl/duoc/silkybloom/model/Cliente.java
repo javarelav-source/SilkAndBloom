@@ -14,9 +14,9 @@ public class Cliente {
                    String telefono, double busto,
                    double cintura, double cadera) {
 
-        if (id <= 0) {
+        if (id < 0) {
             throw new IllegalArgumentException(
-                    "El identificador del cliente debe ser mayor a cero.");
+                    "El identificador del cliente no puede ser negativo.");
         }
 
         this.id = id;

@@ -29,7 +29,18 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ButtonType;
 import java.util.Optional;
 
+import cl.duoc.silkybloom.dao.ClienteDAO;
+import cl.duoc.silkybloom.dao.ClienteMySQLDAO;
+import cl.duoc.silkybloom.dao.PrendaDAO;
+import cl.duoc.silkybloom.dao.PrendaMySQLDAO;
+import java.sql.SQLException;
+
 public class MainController {
+
+    private final ClienteDAO clienteDAO = new ClienteMySQLDAO();
+
+    private final PrendaDAO prendaDAO = new PrendaMySQLDAO();
+
     @FXML
     private Button btnNuevo;
 
@@ -62,8 +73,6 @@ public class MainController {
     private ObservableList<Cliente> clientes =
             FXCollections.observableArrayList();
 
-    private int siguienteCodigo = 1;
-    private int siguienteIdCliente = 1;
 
     @FXML private TextField txtBuscar;
 
@@ -120,7 +129,52 @@ public class MainController {
                 });
 
         actualizarBotonEstado();
+        recargarDatos();
 
+    }
+
+    private boolean recargarDatos() {
+
+        try {
+
+            clientes.setAll(clienteDAO.listar());
+            pedidos.setAll(prendaDAO.listar());
+
+            btnNuevo.setDisable(false);
+
+            return true;
+
+        } catch (SQLException | IllegalArgumentException e) {
+
+            clientes.clear();
+            pedidos.clear();
+
+            btnNuevo.setDisable(true);
+
+            lblMensaje.setText(
+                    "Error al cargar los datos: " + e.getMessage()
+            );
+
+            return false;
+        }
+    }
+
+    private int calcularSiguienteCodigo() {
+
+        int mayorCodigo = 0;
+
+        for (Prenda pedido : pedidos) {
+
+            int numero = Integer.parseInt(
+                    pedido.getCodigo().substring(4)
+            );
+
+            if (numero > mayorCodigo) {
+                mayorCodigo = numero;
+            }
+        }
+
+        return mayorCodigo + 1;
     }
 
     private void configurarBuscador() {
@@ -162,6 +216,12 @@ public class MainController {
     @FXML
     private void abrirPedido() {
 
+        if (!recargarDatos()) {
+            return;
+        }
+
+        int siguienteCodigo = calcularSiguienteCodigo();
+
         if (siguienteCodigo > 9999) {
             new Alert(Alert.AlertType.WARNING,
                     "Se alcanzó el límite de códigos disponibles.")
@@ -182,7 +242,6 @@ public class MainController {
 
             controlador.prepararFormulario(
                     clientes,
-                    siguienteIdCliente,
                     codigo
             );
 
@@ -192,18 +251,13 @@ public class MainController {
 
             Prenda pedido = controlador.getPedidoRegistrado();
 
-            if (pedido != null) {
+            if (recargarDatos() && pedido != null) {
 
-                if (!clientes.contains(pedido.getCliente())) {
-                    clientes.add(pedido.getCliente());
-                    siguienteIdCliente++;
-                }
-
-                pedidos.add(pedido);
-                siguienteCodigo++;
-
-                lblMensaje.setText("Pedido registrado correctamente.");
+                lblMensaje.setText(
+                        "Pedido registrado correctamente."
+                );
             }
+
         } catch (IOException e) {
             new Alert(Alert.AlertType.ERROR, "No se pudo abrir el formulario: " + e.getMessage()).showAndWait();
         }
@@ -237,9 +291,29 @@ public class MainController {
         if (respuesta.isPresent()
                 && respuesta.get() == ButtonType.OK) {
 
-            pedidos.remove(pedidoSeleccionado);
+            try {
 
-            lblMensaje.setText("Pedido eliminado correctamente.");
+                if (prendaDAO.eliminar(pedidoSeleccionado.getCodigo())) {
+
+                    if (recargarDatos()) {
+                        lblMensaje.setText(
+                                "Pedido eliminado correctamente."
+                        );
+                    }
+
+                } else {
+
+                    lblMensaje.setText(
+                            "No se pudo eliminar el pedido."
+                    );
+                }
+
+            } catch (SQLException e) {
+
+                lblMensaje.setText(
+                        "Error al eliminar: " + e.getMessage()
+                );
+            }
         }
     }
 
@@ -274,7 +348,6 @@ public class MainController {
 
             controlador.prepararEdicion(
                     clientes,
-                    siguienteIdCliente,
                     pedidoSeleccionado
             );
 
@@ -282,19 +355,11 @@ public class MainController {
 
             Prenda pedidoEditado = controlador.getPedidoRegistrado();
 
-            if (pedidoEditado != null) {
-
-                if (!clientes.contains(pedidoEditado.getCliente())) {
-                    clientes.add(pedidoEditado.getCliente());
-                    siguienteIdCliente++;
-                }
-
-                int posicion = pedidos.indexOf(pedidoSeleccionado);
-
-                pedidos.set(posicion, pedidoEditado);
+            if (recargarDatos() && pedidoEditado != null) {
 
                 lblMensaje.setText(
-                        "Pedido actualizado correctamente.");
+                        "Pedido actualizado correctamente."
+                );
             }
 
         } catch (IOException e) {
@@ -304,6 +369,7 @@ public class MainController {
                     .showAndWait();
         }
     }
+
     @FXML
     private void avanzarEstado() {
 
@@ -320,13 +386,31 @@ public class MainController {
 
             pedidoSeleccionado.avanzarEstado();
 
-            tblPedidos.refresh();
+            if (prendaDAO.actualizarEstado(pedidoSeleccionado)) {
 
-            actualizarBotonEstado();
+                if (recargarDatos()) {
+
+                    lblMensaje.setText(
+                            "Estado actualizado: "
+                                    + pedidoSeleccionado.getEstado()
+                    );
+                }
+
+            } else {
+
+                recargarDatos();
+
+                lblMensaje.setText(
+                        "No se pudo actualizar el estado."
+                );
+            }
+
+        } catch (SQLException e) {
+
+            recargarDatos();
 
             lblMensaje.setText(
-                    "Estado actualizado: "
-                            + pedidoSeleccionado.getEstado()
+                    "Error al actualizar: " + e.getMessage()
             );
 
         } catch (IllegalStateException e) {

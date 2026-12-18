@@ -23,7 +23,17 @@ import javafx.beans.Observable;
 import java.util.List;
 import java.util.Locale;
 
+import cl.duoc.silkybloom.dao.ClienteDAO;
+import cl.duoc.silkybloom.dao.ClienteMySQLDAO;
+import cl.duoc.silkybloom.dao.PrendaDAO;
+import cl.duoc.silkybloom.dao.PrendaMySQLDAO;
+import java.sql.SQLException;
+
 public class PedidoController {
+
+    private final ClienteDAO clienteDAO = new ClienteMySQLDAO();
+    private final PrendaDAO prendaDAO = new PrendaMySQLDAO();
+
     @FXML private ComboBox<String> cmbPrenda, cmbEstilo, cmbTela;
     @FXML private ComboBox<String> cmbMangaBlusa, cmbCorteFalda, cmbMangaVestido;
     @FXML private ComboBox<Cliente> cmbCliente;
@@ -57,7 +67,6 @@ public class PedidoController {
     @FXML private Label lblTitulo;
     @FXML private Label lblEstado;
 
-    private int idClienteDisponible;
     private Prenda pedidoRegistrado;
     private Prenda pedidoOriginal;
 
@@ -130,12 +139,9 @@ public class PedidoController {
     }
 
     public void prepararFormulario(List<Cliente> clientes,
-                                   int idCliente,
                                    String codigo) {
 
         cmbCliente.getItems().setAll(clientes);
-
-        this.idClienteDisponible = idCliente;
 
         txtCodigo.setText(codigo);
 
@@ -143,14 +149,12 @@ public class PedidoController {
     }
 
     public void prepararEdicion(List<Cliente> clientes,
-                                int idCliente,
                                 Prenda pedido) {
 
         this.pedidoOriginal = pedido;
 
         prepararFormulario(
                 clientes,
-                idCliente,
                 pedido.getCodigo()
         );
 
@@ -161,7 +165,14 @@ public class PedidoController {
 
         chkNuevoCliente.setSelected(false);
 
-        cmbCliente.setValue(pedido.getCliente());
+        for (Cliente cliente : cmbCliente.getItems()) {
+
+            if (cliente.getId() == pedido.getCliente().getId()) {
+
+                cmbCliente.setValue(cliente);
+                break;
+            }
+        }
 
         mostrarCliente(pedido.getCliente());
 
@@ -179,7 +190,6 @@ public class PedidoController {
                 String.valueOf(pedido.getCantidadTela())
         );
 
-        // Cargar los datos específicos de cada tipo.
 
         if (pedido instanceof Blusa) {
 
@@ -220,8 +230,10 @@ public class PedidoController {
     private void guardarPedido() {
 
         try {
+
             Prenda nuevoPedido = crearPrenda();
 
+            // Mantener el estado original si estamos editando.
             if (pedidoOriginal != null) {
 
                 while (!nuevoPedido.getEstado()
@@ -229,6 +241,42 @@ public class PedidoController {
 
                     nuevoPedido.avanzarEstado();
                 }
+            }
+
+            // Registrar al cliente si todavía no existe.
+            if (chkNuevoCliente.isSelected()) {
+
+                Cliente clienteGuardado =
+                        clienteDAO.registrar(nuevoPedido.getCliente());
+
+                nuevoPedido.setCliente(clienteGuardado);
+
+                cmbCliente.getItems().add(clienteGuardado);
+
+                chkNuevoCliente.setSelected(false);
+
+                cmbCliente.setValue(clienteGuardado);
+
+                cambiarCliente();
+            }
+
+            boolean guardado;
+
+            // Registrar o editar el pedido.
+            if (pedidoOriginal == null) {
+
+                guardado = prendaDAO.registrar(nuevoPedido);
+
+            } else {
+
+                guardado = prendaDAO.editar(nuevoPedido);
+            }
+
+            if (!guardado) {
+
+                throw new SQLException(
+                        "No se pudo guardar el pedido."
+                );
             }
 
             pedidoRegistrado = nuevoPedido;
@@ -240,6 +288,16 @@ public class PedidoController {
             Alert alerta = new Alert(Alert.AlertType.WARNING);
 
             alerta.setTitle("Datos incorrectos");
+            alerta.setHeaderText(null);
+            alerta.setContentText(e.getMessage());
+
+            alerta.showAndWait();
+
+        } catch (SQLException e) {
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+
+            alerta.setTitle("Error de base de datos");
             alerta.setHeaderText(null);
             alerta.setContentText(e.getMessage());
 
@@ -285,7 +343,7 @@ public class PedidoController {
         if (chkNuevoCliente.isSelected()) {
 
             Cliente cliente = new Cliente(
-                    idClienteDisponible,
+                    0,
                     txtRut.getText(),
                     txtNombre.getText(),
                     txtTelefono.getText(),
